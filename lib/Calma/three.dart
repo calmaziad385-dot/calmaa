@@ -29,7 +29,7 @@ class Three extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
 
             FadeInDown(
               duration: const Duration(milliseconds: 800),
@@ -45,28 +45,28 @@ class Three extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 8),
 
             FadeInUp(
               delay: const Duration(milliseconds: 300),
               duration: const Duration(milliseconds: 1000),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: InteractiveViewer(
-                    minScale: 1,
-                    maxScale: 4,
-                    child: Image.asset(
-                      "assets/calma/img_39.png",
-                      width: screenWidth - 24,
-                      fit: BoxFit.fitWidth,
-                    ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: InteractiveViewer(
+                  minScale: 1,
+                  maxScale: 4,
+                  panEnabled: true,
+                  scaleEnabled: true,
+                  child: Image.asset(
+                    "assets/calma/img_39.png",
+                    width: screenWidth - 12,
+                    fit: BoxFit.fitWidth,
                   ),
                 ),
               ),
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 15),
 
             FadeInUp(
               delay: const Duration(milliseconds: 500),
