@@ -26,31 +26,31 @@ class Three extends StatelessWidget {
         ),
       ),
 
-      body: Column(
-        children: [
-          const SizedBox(height: 15),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
 
-          FadeInDown(
-            duration: const Duration(milliseconds: 800),
-            child: const Text(
-              "Menu",
-              style: TextStyle(
-                fontFamily: 'Georgia',
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Color(0xffFFC800),
-                letterSpacing: 2,
+            FadeInDown(
+              duration: const Duration(milliseconds: 800),
+              child: const Text(
+                "Menu",
+                style: TextStyle(
+                  fontFamily: 'Georgia',
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xffFFC800),
+                  letterSpacing: 2,
+                ),
               ),
             ),
-          ),
 
-          const SizedBox(height: 15),
+            const SizedBox(height: 20),
 
-          // MENU IMAGE
-          Expanded(
-            child: SingleChildScrollView(
-              child: FadeInUp(
-                duration: const Duration(milliseconds: 1000),
+            FadeInUp(
+              delay: const Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 1000),
+              child: Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: InteractiveViewer(
@@ -65,23 +65,11 @@ class Three extends StatelessWidget {
                 ),
               ),
             ),
-          ),
 
-          // FIXED PHONE NUMBER
-          FadeInUp(
-            delay: const Duration(milliseconds: 300),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              decoration: const BoxDecoration(
-                color: Color(0xff171717),
-                border: Border(
-                  top: BorderSide(
-                    color: Color(0xffFFC800),
-                    width: 0.5,
-                  ),
-                ),
-              ),
+            const SizedBox(height: 30),
+
+            FadeInUp(
+              delay: const Duration(milliseconds: 500),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -103,8 +91,10 @@ class Three extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ],
+
+            const SizedBox(height: 25),
+          ],
+        ),
       ),
     );
   }

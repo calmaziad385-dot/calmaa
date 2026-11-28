@@ -1,11 +1,36 @@
-
 import 'package:animate_do/animate_do.dart';
 import 'package:calma/Calma/FOUR.dart';
 import 'package:calma/Calma/three.dart';
 import 'package:flutter/material.dart';
 
-class TwoScreen extends StatelessWidget {
+class TwoScreen extends StatefulWidget {
   const TwoScreen({super.key});
+
+  @override
+  State<TwoScreen> createState() => _TwoScreenState();
+}
+
+class _TwoScreenState extends State<TwoScreen> {
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    precacheImage(
+      const AssetImage("assets/calma/img_36.png"),
+      context,
+    );
+
+    precacheImage(
+      const AssetImage("assets/calma/img_25.png"),
+      context,
+    );
+
+    precacheImage(
+      const AssetImage("assets/calma/img_34.png"),
+      context,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,9 +102,14 @@ class TwoScreen extends StatelessWidget {
                         // CALMA
                         InkWell(
                           onTap: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) {
-                              return Four();
-                            },));
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return Four();
+                                },
+                              ),
+                            );
                           },
                           child: ZoomIn(
                             child: Container(
