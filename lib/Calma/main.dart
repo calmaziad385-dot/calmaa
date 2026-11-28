@@ -1,3 +1,4 @@
+import 'package:calma/Calma/two_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'one_screen.dart';
@@ -9,7 +10,7 @@ class MyAPP extends StatelessWidget{
   Widget build(BuildContext context) {
     return MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: OneScreen ()
+        home: TwoScreen ()
     );
   }
 }

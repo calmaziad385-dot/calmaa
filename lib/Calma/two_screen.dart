@@ -1,326 +1,208 @@
+
 import 'package:animate_do/animate_do.dart';
-import 'package:calma/Calma/break_fast.dart';
-import 'package:calma/Calma/desserts.dart';
+import 'package:calma/Calma/FOUR.dart';
+import 'package:calma/Calma/three.dart';
 import 'package:flutter/material.dart';
 
-import 'cold.dart';
-import 'hot.dart';
+class TwoScreen extends StatelessWidget {
+  const TwoScreen({super.key});
 
-class TwoScreen extends StatefulWidget {
-const TwoScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
 
-@override
-State<TwoScreen> createState() => _TwoScreenState();
-}
+    final cardWidth = screenWidth * 0.40;
+    final imageSize = cardWidth * 0.70;
 
-class _TwoScreenState extends State<TwoScreen> {
-
-@override
-Widget build(BuildContext context) {
-final screenHeight = MediaQuery.of(context).size.height;
-final screenWidth = MediaQuery.of(context).size.width;
-
-// حجم الكونتينرات
-final cardWidth = screenWidth * 0.43;
-
-// حجم الصور
-final imageSize = cardWidth * 0.65;
-
-return Scaffold(
-backgroundColor: const Color(0xFFF8F1E9),
-body: Stack(
-children: [
-
-// =================================================
-// BACKGROUND
-// =================================================
-Positioned.fill(
-child: Image.asset(
-"assets/calma/img_28.png",
-fit: BoxFit.fill,
-),
-),
-
-// =================================================
-// CONTENT
-// =================================================
-SafeArea(
-child: Column(
-children: [
-
-// المسافة فوق الكونتينرات
-SizedBox(
-height: screenHeight * 0.35,
-),
-
-// =================================================
-// HOT + COLD
-// =================================================
-Row(
-mainAxisAlignment: MainAxisAlignment.center,
-children: [
-
-// =================================================
-// bereak fast
-// =================================================
-  InkWell(
-    onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-            const BreakFast()
-        ),
-      );
-    },
-
-    child: ZoomIn(
-      child: Container(
-        width: cardWidth,
-        height: cardWidth,
-        constraints: const BoxConstraints(
-          minHeight: 130,
-          maxHeight: 170,
-        ),
-        decoration: BoxDecoration(
-          color: const Color(0xFF795C4B),
-          borderRadius:
-          BorderRadius.circular(20),
-        ),
-        child: Column(
-          mainAxisAlignment:
-          MainAxisAlignment.center,
-          children: [
-
-            Image.asset(
-              "assets/calma/img_33.png",
-              width: imageSize,
-              height: imageSize,
-              fit: BoxFit.contain,
+    return Scaffold(
+      body: Stack(
+        children: [
+          // BACKGROUND IMAGE
+          Positioned.fill(
+            child: Image.asset(
+              "assets/calma/img_36.png",
+              fit: BoxFit.cover,
             ),
-
-            SizedBox(
-              height: screenHeight * 0.008,
-            ),
-
-            const Text(
-              "BreakFast",
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight:
-                FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-
-  ),
-
-
-SizedBox(
-width: screenWidth * 0.04,
-),
-
-// ================= COLD DRINKS =================
-InkWell(
-onTap: () {
-Navigator.push(
-context,
-MaterialPageRoute(
-builder: (context) => const Cold(),
-),
-);
-},
-
-child: ZoomIn(
-  child: Container(
-  width: cardWidth,
-  height: cardWidth,
-  constraints: const BoxConstraints(
-  minHeight: 130,
-  maxHeight: 170,
-  ),
-  decoration: BoxDecoration(
-  color: const Color(0xFF795C4B),
-  borderRadius:
-  BorderRadius.circular(20),
-  ),
-  child: Column(
-  mainAxisAlignment:
-  MainAxisAlignment.center,
-  children: [
-  
-  Image.asset(
-  "assets/calma/img_31.png",
-  width: imageSize,
-  height: imageSize,
-  fit: BoxFit.contain,
-  ),
-  
-  SizedBox(
-  height: screenHeight * 0.008,
-  ),
-  
-  const Text(
-  "Ice Drinks",
-  style: TextStyle(
-  color: Colors.white,
-  fontSize: 18,
-  fontWeight:
-  FontWeight.bold,
-  ),
-  ),
-  ],
-  ),
-  ),
-),
-),
-],
-),
-
-// المسافة بين الصف الأول والحلويات
-SizedBox(
-height: screenHeight * 0.025,
-),
-
-// =================================================
-// DESSERTS
-// =================================================
-Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-
-  children: [
-    // ================= HOT DRINKS =================
-
-
-    InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-            const HotDrinksPage(),
           ),
-        );
-      },
 
-      child: ZoomIn(
-        child: Container(
-          width: cardWidth,
-          height: cardWidth,
-          constraints: const BoxConstraints(
-            minHeight: 130,
-            maxHeight: 170,
-          ),
-          decoration: BoxDecoration(
-            color: const Color(0xFF795C4B),
-            borderRadius:
-            BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisAlignment:
-            MainAxisAlignment.center,
-            children: [
+          // SCREEN CONTENT
+          SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
 
-              Image.asset(
-                "assets/calma/img_29.png",
-                width: 90,
-                height: 90,
-                fit: BoxFit.contain,
-              ),
+                    // WELCOME
+                    FadeInDown(
+                      child: const Text(
+                        "Welcome to our place",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Georgia',
+                          fontSize: 29,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ),
 
-              SizedBox(
-                height: screenHeight * 0.008,
-              ),
+                    const SizedBox(height: 22),
 
-              const Text(
-                "Hot Drinks",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight:
-                  FontWeight.bold,
+                    // CHOOSE MENU
+                    FadeInDown(
+                      delay: const Duration(milliseconds: 200),
+                      child: const Text(
+                        "Choose Your Menu",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Georgia',
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.5,
+                          color: Color(0xff795C4B),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 55),
+
+                    // CARDS
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+
+                        // CALMA
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) {
+                              return Four();
+                            },));
+                          },
+                          child: ZoomIn(
+                            child: Container(
+                              width: cardWidth,
+                              height: cardWidth,
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: const Color(0xffF4E7D6),
+                                borderRadius: BorderRadius.circular(28),
+                                border: Border.all(
+                                  color: const Color(0xffE5D5C1),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/calma/img_25.png",
+                                    width: imageSize,
+                                    height: imageSize,
+                                    fit: BoxFit.contain,
+                                  ),
+
+                                  const SizedBox(height: 8),
+
+                                  const Text(
+                                    "Good Mood",
+                                    style: TextStyle(
+                                      color: Color(0xff22455B),
+                                      fontSize: 16,
+                                      fontStyle: FontStyle.italic,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(width: screenWidth * 0.04),
+
+                        // DAGAG
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Three(),
+                              ),
+                            );
+                          },
+                          child: ZoomIn(
+                            delay: const Duration(milliseconds: 200),
+                            child: Container(
+                              width: cardWidth,
+                              height: cardWidth,
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(28),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/calma/img_34.png",
+                                    width: imageSize,
+                                    height: imageSize,
+                                    fit: BoxFit.contain,
+                                  ),
+
+                                  const SizedBox(height: 8),
+
+                                  const Text(
+                                    "Good Food",
+                                    style: TextStyle(
+                                      color: Color(0xffFFC800),
+                                      fontSize: 16,
+                                      fontStyle: FontStyle.italic,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 50),
+
+                    // FOOTER
+                    FadeInUp(
+                      child: const Text(
+                        "ENJOY EVERY MOMENT",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          letterSpacing: 2.5,
+                          color: Color(0xff737B65),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 15),
+
+                    FadeInUp(
+                      child: const Icon(
+                        Icons.favorite_border,
+                        color: Color(0xff737B65),
+                        size: 24,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
-    ),
-
-    SizedBox(
-      width: screenWidth * 0.04,
-    ),
-
-InkWell(
-onTap: () {
-Navigator.push(
-context,
-MaterialPageRoute(
-builder: (context) =>
-const DessertsPage(),
-),
-);
-},
-
-child: ZoomIn(
-  child: Container(
-  width: cardWidth,
-  height: cardWidth,
-  constraints: const BoxConstraints(
-  minHeight: 130,
-  maxHeight: 170,
-  ),
-  decoration: BoxDecoration(
-  color: const Color(0xFF795C4B),
-  borderRadius:
-  BorderRadius.circular(20),
-  ),
-  child: Column(
-  mainAxisAlignment:
-  MainAxisAlignment.center,
-  children: [
-
-  Image.asset(
-  "assets/calma/img_32.png",
-  width: imageSize,
-  height: imageSize,
-  fit: BoxFit.contain,
-  ),
-
-  SizedBox(
-  height: screenHeight * 0.008,
-  ),
-
-  const Text(
-  "Desserts",
-  style: TextStyle(
-  color: Colors.white,
-  fontSize: 18,
-  fontWeight:
-  FontWeight.bold,
-  ),
-  ),
-  ],
-  ),
-  ),
-),
-
-),
-
-
-
-
-  ],
-)
-],
-),
-),
-],
-),
-);
-}
+    );
+  }
 }
