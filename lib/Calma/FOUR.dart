@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 
@@ -7,6 +6,8 @@ class Four extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: const Color(0xffF4E7D6),
 
@@ -17,58 +18,62 @@ class Four extends StatelessWidget {
         title: Image.asset(
           'assets/calma/img_25.png',
           height: 55,
+          fit: BoxFit.contain,
         ),
       ),
 
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(6),
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
 
-          child: Column(
-            children: [
-              FadeInDown(
-                child: const Text(
-                  'Menu',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xff22455B),
-                  ),
+            FadeInDown(
+              duration: const Duration(milliseconds: 800),
+              child: const Text(
+                'Menu',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xff22455B),
                 ),
               ),
+            ),
 
-              const SizedBox(height: 10),
+            const SizedBox(height: 10),
 
-              FadeInDown(
+            FadeInUp(
+              delay: const Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 1000),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: InteractiveViewer(
                   minScale: 1,
                   maxScale: 4,
                   panEnabled: true,
                   scaleEnabled: true,
-                  boundaryMargin: const EdgeInsets.all(100),
 
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Image.asset(
                         'assets/calma/img_40.png',
-                        width: double.infinity,
-                        fit: BoxFit.contain,
+                        width: screenWidth - 12,
+                        fit: BoxFit.fitWidth,
                       ),
 
                       Image.asset(
                         'assets/calma/img_41.png',
-                        width: double.infinity,
-                        fit: BoxFit.contain,
+                        width: screenWidth - 12,
+                        fit: BoxFit.fitWidth,
                       ),
                     ],
                   ),
                 ),
               ),
+            ),
 
-              const SizedBox(height: 20),
-            ],
-          ),
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
