@@ -51,7 +51,6 @@ class Four extends StatelessWidget {
                   maxScale: 4,
                   panEnabled: true,
                   scaleEnabled: true,
-
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -60,7 +59,6 @@ class Four extends StatelessWidget {
                         width: screenWidth - 12,
                         fit: BoxFit.fitWidth,
                       ),
-
                       Image.asset(
                         'assets/calma/img_41.png',
                         width: screenWidth - 12,
