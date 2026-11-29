@@ -11,25 +11,18 @@ class TwoScreen extends StatefulWidget {
 }
 
 class _TwoScreenState extends State<TwoScreen> {
+  bool _isPrecached = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    precacheImage(
-      const AssetImage("assets/calma/img_36.png"),
-      context,
-    );
-
-    precacheImage(
-      const AssetImage("assets/calma/img_25.png"),
-      context,
-    );
-
-    precacheImage(
-      const AssetImage("assets/calma/img_34.png"),
-      context,
-    );
+    if (!_isPrecached) {
+      _isPrecached = true;
+      precacheImage(const AssetImage("assets/calma/img_36.png"), context);
+      precacheImage(const AssetImage("assets/calma/img_25.png"), context);
+      precacheImage(const AssetImage("assets/calma/img_34.png"), context);
+    }
   }
 
   @override
@@ -40,6 +33,7 @@ class _TwoScreenState extends State<TwoScreen> {
     final imageSize = cardWidth * 0.70;
 
     return Scaffold(
+      backgroundColor: const Color(0xffF4E7D6),
       body: Stack(
         children: [
           // BACKGROUND IMAGE
@@ -47,6 +41,7 @@ class _TwoScreenState extends State<TwoScreen> {
             child: Image.asset(
               "assets/calma/img_36.png",
               fit: BoxFit.cover,
+              gaplessPlayback: true,
             ),
           ),
 
@@ -58,7 +53,6 @@ class _TwoScreenState extends State<TwoScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
                     // WELCOME
                     FadeInDown(
                       child: const Text(
@@ -98,7 +92,6 @@ class _TwoScreenState extends State<TwoScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-
                         // CALMA
                         InkWell(
                           onTap: () {
@@ -131,6 +124,7 @@ class _TwoScreenState extends State<TwoScreen> {
                                     width: imageSize,
                                     height: imageSize,
                                     fit: BoxFit.contain,
+                                    gaplessPlayback: true,
                                   ),
 
                                   const SizedBox(height: 8),
@@ -180,6 +174,7 @@ class _TwoScreenState extends State<TwoScreen> {
                                     width: imageSize,
                                     height: imageSize,
                                     fit: BoxFit.contain,
+                                    gaplessPlayback: true,
                                   ),
 
                                   const SizedBox(height: 8),
